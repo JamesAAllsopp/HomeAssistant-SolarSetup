@@ -21,3 +21,46 @@ just revert to that point in time. Useful for upgrades! Secondly, if
 you've on a network with another hypervisor, you can just shift the VM
 to that different hypervisor, allowing maintainance and downtime on
 your main system.
+
+## Virt-manager - Creating a Virtual Machine
+
+You'll need to download the "Home Assistant" image before doing anything
+else. This contains images for different virtualisation technologies,
+e.g. VirtualBox, KVM, VMWare. This can be found
+[here](https://www.home-assistant.io/installation/alternative/). Save
+this and then move it to a pool in the case of KVM  (I use /test_zfs/VM_images)
+
+Start the virt-manager GUI program and press the icon in the top left
+to create a new machine - this is the play button on a screen with a
+little star. This should bring up a wizard. 
+
+### Step 1 - Create a new virtual machine
+
+Select **Import existing disk image** 
+
+### Step 2 - Provide path
+
+Give the path to the image. I selected "Generic Linux 2024" for the operating system
+
+### Step 3 - Choose memory and CPU
+
+It's a VM, you should be able to change these later. Initially I went
+for
++ Memory - 4096MiB
++ CPU - 2 
+
+### Step 4 - Naming
+
+Give the VM a name, and if you've a bridge set up so other machines on
+your network can access the VM, select it here.
+
+You really want to select customisation, as the image will not boot
+without being set to UEFI, rather than BIOS.
+
+
+### Complete
+
+Your system should be ready to log into now. In the window showing the
+display for the VM, you should see a link to
+(http://homeassistant.local)[http://homeassistant.local]. There is
+also an observer at port 4357.
